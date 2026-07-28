@@ -1,0 +1,33 @@
+{
+  "name": "vincons-nhap-lieu",
+  "version": "1.0.0",
+  "description": "VINCONS - Phần mềm Nhập liệu (đọc CCCD/ảnh/text, xuất Excel trình tuyển dụng)",
+  "main": "main.js",
+  "license": "UNLICENSED",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win --x64"
+  },
+  "devDependencies": {
+    "electron": "^33.4.11",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "ai.vincons.nhaplieu",
+    "productName": "VINCONS Nhap lieu",
+    "files": [
+      "main.js",
+      "preload.js",
+      "renderer/**"
+    ],
+    "extraResources": [
+      {
+        "from": "../shared",
+        "to": "shared"
+      }
+    ],
+    "win": {
+      "target": "portable"
+    }
+  }
+}

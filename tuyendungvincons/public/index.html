@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Tuyển dụng Vincons</title>
+    <meta name="description" content="Thông tin dự án, lộ trình thu nhập và form ứng tuyển công nhân xây dựng Vincons.">
+    <link rel="icon" type="image/png" href="assets/favicon.png">
+    <link rel="apple-touch-icon" href="assets/favicon.png">
+    <meta name="theme-color" content="#062052">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#top" aria-label="Tuyển dụng Vincons">
+        <img src="assets/logo.jpg" alt="Vincons" class="brand-mark">
+        <span>Tuyển dụng Vincons</span>
+      </a>
+      <nav class="nav">
+        <a href="#du-an">Dự án</a>
+        <a href="#hinh-anh">Hình ảnh</a>
+        <a href="#thu-nhap">Thu nhập</a>
+        <a href="#chinh-sach">Chính sách</a>
+        <a class="nav-cta" href="#ung-tuyen">Ứng tuyển</a>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Công nhân xây dựng</p>
+          <h1>Cơ hội việc làm ổn định tại các dự án Vincons</h1>
+          <p class="lead">Thông tin dự án đang tuyển, lộ trình tay nghề rõ ràng và form đăng ký nhanh cho ứng viên chuẩn bị đến dự án ký hợp đồng.</p>
+          <div class="hero-actions">
+            <a class="button primary" href="#ung-tuyen">Đăng ký ứng tuyển</a>
+            <a class="button secondary" href="#du-an">Xem dự án</a>
+          </div>
+          <div class="trust-row" aria-label="Điểm nổi bật">
+            <span>Tuyển dụng uy tín</span>
+            <span>Việc làm ổn định</span>
+            <span>Môi trường an toàn</span>
+          </div>
+        </div>
+        <figure class="poster-card">
+          <img src="assets/poster.jpg" alt="Lộ trình thăng tiến công nhân xây dựng Vincons">
+        </figure>
+      </section>
+
+      <section class="section info-strip" aria-label="Thông tin tuyển dụng">
+        <div>
+          <strong>Vị trí tuyển</strong>
+          <span>Xây, trát, ốp lát, cốp pha, cơ khí, thợ hàn, phụ trợ và nhiều tay nghề xây dựng khác.</span>
+        </div>
+        <div>
+          <strong>Hồ sơ cơ bản</strong>
+          <span>CCCD photo, giấy khám sức khỏe và thông tin liên hệ chính xác để xác nhận lịch nhận việc.</span>
+        </div>
+        <div>
+          <strong>Ngày nhận việc</strong>
+          <span>Ứng viên tự chọn ngày dự kiến đến dự án ký hợp đồng trong form đăng ký.</span>
+        </div>
+      </section>
+
+      <section class="section" id="du-an">
+        <div class="section-heading">
+          <p class="eyebrow">Dự án</p>
+          <h2>Dự án đang có nhu cầu tuyển</h2>
+        </div>
+        <div class="project-tools">
+          <input id="projectSearch" type="search" placeholder="Tìm theo tên dự án, tỉnh, TĐ..." autocomplete="off">
+          <span id="projectCount"></span>
+        </div>
+        <div class="project-grid" id="projectGrid"></div>
+      </section>
+
+      <section class="section split" id="thu-nhap">
+        <div>
+          <p class="eyebrow">Lộ trình</p>
+          <h2>Thu nhập và phát triển tay nghề</h2>
+          <p class="muted">Mức thu nhập tham khảo theo poster tuyển dụng, phụ thuộc vị trí, tay nghề thực tế, đánh giá định kỳ và nhu cầu từng dự án.</p>
+        </div>
+        <div class="salary-list" id="salaryList"></div>
+      </section>
+
+      <section class="section policy-section" id="chinh-sach">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Chính sách</p>
+            <h2>Chính sách dành cho công nhân</h2>
+          </div>
+          <p class="muted policy-note">Tóm tắt các quyền lợi chính để ứng viên nắm trước khi nhận việc tại dự án.</p>
+        </div>
+        <div class="policy-highlight">
+          <strong>Giờ làm và tăng ca rõ ràng</strong>
+          <p>Làm đúng 8 tiếng/ngày nếu thêm giờ sẽ tính tăng ca. Tuyệt đối không có việc làm 12 tiếng không có tăng ca.</p>
+        </div>
+        <div class="policy-summary" id="policySummary"></div>
+        <div class="policy-grid" id="policyGrid"></div>
+      </section>
+
+      <section class="section apply-section" id="ung-tuyen">
+        <div class="apply-copy">
+          <p class="eyebrow">Ứng tuyển</p>
+          <h2>Gửi thông tin nhận tư vấn</h2>
+          <p class="muted">Điền đúng số điện thoại và ngày dự kiến đến dự án để cán bộ tuyển dụng liên hệ xác nhận nhanh hơn.</p>
+        </div>
+        <form class="apply-form" id="applyForm">
+          <label>
+            <span>Họ tên</span>
+            <input name="hoTen" required autocomplete="name" placeholder="Ví dụ: Nguyễn Văn A">
+          </label>
+          <label>
+            <span>Năm sinh</span>
+            <input name="namSinh" required inputmode="numeric" maxlength="4" placeholder="Ví dụ: 1995">
+          </label>
+          <label>
+            <span>Quê quán</span>
+            <input name="queQuan" required autocomplete="address-level1" placeholder="Tỉnh/Thành phố, Quận/Huyện">
+          </label>
+          <label>
+            <span>Số điện thoại</span>
+            <input name="soDienThoai" required inputmode="tel" autocomplete="tel" maxlength="10" placeholder="Ví dụ: 09xxxxxxxx">
+          </label>
+          <label class="wide">
+            <span>Dự án muốn ứng tuyển</span>
+            <select name="duAn" id="projectSelect" required></select>
+          </label>
+          <label>
+            <span>Ngày dự kiến đến dự án ký hợp đồng</span>
+            <input name="ngayDuKienDen" type="date" required>
+          </label>
+          <label>
+            <span>Tay nghề</span>
+            <select name="tayNghe" id="skillSelect" required></select>
+          </label>
+          <label>
+            <span>Cấp bậc tay nghề</span>
+            <select name="bacNghe" id="levelSelect" required></select>
+          </label>
+          <label class="wide">
+            <span>Khác</span>
+            <textarea name="khac" rows="4" placeholder="Ghi chú thêm về kinh nghiệm, dự án mong muốn, thời gian có thể nghe máy..."></textarea>
+          </label>
+          <div class="form-footer">
+            <p id="formMessage" role="status"></p>
+            <button type="submit">Gửi thông tin</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="section media-section" id="hinh-anh">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Thực tế dự án</p>
+            <h2>Video và hình ảnh thực tế tại dự án</h2>
+          </div>
+          <p class="muted media-note">Tư liệu thực tế giúp ứng viên hình dung môi trường làm việc, nhận việc và sinh hoạt tại dự án.</p>
+        </div>
+        <div class="media-grid" id="mediaGrid"></div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <strong>Tuyển dụng Vincons</strong>
+      <span>Kết nối nhân lực - xây dựng tương lai</span>
+    </footer>
+
+    <section class="chatbot" id="chatbot" aria-label="Bot CSKH tuyển dụng">
+      <button class="chat-toggle" id="chatToggle" type="button" aria-expanded="false">
+        <span>CSKH</span>
+      </button>
+      <div class="chat-panel" id="chatPanel" hidden>
+        <div class="chat-head">
+          <div>
+            <strong>Bot CSKH VinCons</strong>
+            <span>Hỏi nhanh về tuyển dụng</span>
+          </div>
+          <button id="chatClose" type="button" aria-label="Đóng bot">×</button>
+        </div>
+        <div class="chat-log" id="chatLog"></div>
+        <div class="chat-suggestions" id="chatSuggestions"></div>
+        <form class="chat-form" id="chatForm">
+          <input id="chatInput" autocomplete="off" placeholder="Nhập câu hỏi của bạn...">
+          <button type="submit">Gửi</button>
+        </form>
+      </div>
+    </section>
+
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

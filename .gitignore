@@ -1,0 +1,54 @@
+# Du lieu local + thong tin ca nhan (KHONG commit)
+data/
+*.xlsx
+*.xls
+*.csv
+*.tsv
+*.db
+*.db-*
+*.sqlite
+*.sqlite3
+*.log
+
+# File dau vao chua secret/du lieu nhay cam (token FB, ...)
+graph-token-facbook.md
+*-token-*.md
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+credentials*.json
+secrets*.json
+
+# Node
+node_modules/
+npm-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Build
+dist/
+dist-*/
+release/
+*.exe
+*.msi
+*.rar
+*.zip
+*.7z
+
+# Media/tai lieu nghiep vu khong dua vao ban public
+tuyendungvincons/public/assets/media/
+videohinhanhweb/
+image/
+saas-platform/docs/image/
+*.pdf
+du-an-dang-hoat-dong.md
+khung-luong.md
+tools/create-send-packages.ps1
+
+# He thong
+Thumbs.db
+.DS_Store

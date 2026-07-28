@@ -1,0 +1,56 @@
+{
+  "name": "hotro-tuyendung-vincons",
+  "version": "1.0.0",
+  "description": "VINCONS - Ho tro tuyen dung hop nhat 4 phan mem",
+  "main": "main.js",
+  "license": "UNLICENSED",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win --x64"
+  },
+  "devDependencies": {
+    "electron": "^33.4.11",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "ai.vincons.hotrotuyendung",
+    "productName": "HoTroTuyenDungVincons",
+    "files": [
+      "main.js",
+      "main-runtime.js",
+      "preload*.js",
+      "assets/**",
+      "renderer/**"
+    ],
+    "extraResources": [
+      {
+        "from": "../shared",
+        "to": "shared"
+      },
+      {
+        "from": "../1-phong-van",
+        "to": "1-phong-van",
+        "filter": ["renderer/**", "preload.js"]
+      },
+      {
+        "from": "../2-nhap-lieu",
+        "to": "2-nhap-lieu",
+        "filter": ["renderer/**", "preload.js"]
+      },
+      {
+        "from": "../3-cap-ma",
+        "to": "3-cap-ma",
+        "filter": ["renderer/**", "preload.js"]
+      },
+      {
+        "from": "../4-tong-hop",
+        "to": "4-tong-hop",
+        "filter": ["renderer/**", "preload.js"]
+      }
+    ],
+    "win": {
+      "signAndEditExecutable": false,
+      "target": "portable"
+    }
+  }
+}

@@ -1,0 +1,153 @@
+﻿<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <title>VINCONS - Tổng hợp</title>
+    <link rel="stylesheet" href="../../shared/ui/shared.css" />
+    <style>
+      .layout {
+        display: grid;
+        grid-template-columns: minmax(680px, 1fr) 460px;
+        gap: 10px;
+        padding: 10px;
+        height: calc(100vh - 100px);
+      }
+      .layout > .panel {
+        overflow: auto;
+      }
+      .stat-grid {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(120px, 1fr));
+        gap: 8px;
+        padding: 8px 10px 0;
+      }
+      .stat-card {
+        background: #fff;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 7px 9px;
+      }
+      .stat-card b {
+        display: block;
+        font-size: 1.15rem;
+        color: var(--brand-dark);
+      }
+      .detail-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+      }
+      .detail-grid .full {
+        grid-column: 1 / -1;
+      }
+      .status-cell {
+        border-radius: 8px;
+        padding: 4px 6px;
+        font-weight: 600;
+        white-space: nowrap;
+      }
+      select.status-choice {
+        font-weight: 650;
+      }
+      .st-goi-k-dc { background: var(--warn-bg); color: var(--warn); }
+      .st-hen-ngay-khac { background: #fff7d6; color: #8a5a00; }
+      .st-dang-len { background: var(--info-bg); color: var(--brand-dark); }
+      .st-da-len-khong-ky { background: var(--err-bg); color: var(--err); }
+      .st-quet-mat-loi { background: #fde7f3; color: #ad1457; }
+      .st-cho-cap-ma { background: #ede7f6; color: #512da8; }
+      .st-da-co-ma-khong-lam { background: #eceff3; color: #455a64; }
+      .st-dang-lam { background: var(--ok-bg); color: var(--ok); }
+      .st-khac { background: #f1f5f9; color: var(--text); }
+      textarea.note {
+        min-height: 72px;
+      }
+      tr.clickable {
+        cursor: pointer;
+      }
+      @media (max-width: 1100px) {
+        .layout {
+          grid-template-columns: 1fr;
+          height: auto;
+        }
+        .stat-grid {
+          grid-template-columns: repeat(2, minmax(120px, 1fr));
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="appbar">
+      <h1>VINCONS - Tổng hợp tuần/tháng</h1>
+      <span class="badge info" id="stat-summary">-</span>
+      <div class="spacer"></div>
+      <button id="btn-sync">Đồng bộ dữ liệu đang có</button>
+      <button id="btn-sync-phone">Đồng bộ sang Phỏng vấn</button>
+      <button id="btn-import">Import Excel nhập liệu / cấp mã</button>
+      <button id="btn-export">Xuất Excel</button>
+      <button id="btn-settings">Cài đặt</button>
+    </div>
+
+    <div class="toolbar" style="padding: 10px 14px 0">
+      <input class="search" id="search" placeholder="Tìm tên / SĐT / CCCD / mã NV..." />
+      <select id="period">
+        <option value="week">Theo tuần</option>
+        <option value="month">Theo tháng</option>
+        <option value="all">Tất cả</option>
+      </select>
+      <input id="period-date" type="date" />
+      <select id="status-filter">
+        <option value="">Tất cả tình trạng</option>
+      </select>
+      <button class="btn secondary" id="btn-copy-selected">Copy dòng chọn</button>
+      <span class="badge muted" id="selection-summary">Đã chọn 0</span>
+      <button class="btn secondary" id="btn-new">+ Thêm hồ sơ</button>
+    </div>
+
+    <div class="stat-grid">
+      <div class="stat-card"><span>Tổng</span><b id="st-total">0</b></div>
+      <div class="stat-card"><span>Đang lên / đã lên</span><b id="st-going">0</b></div>
+      <div class="stat-card"><span>Chờ cấp mã</span><b id="st-code">0</b></div>
+      <div class="stat-card"><span>Đang làm</span><b id="st-working">0</b></div>
+      <div class="stat-card"><span>Vướng / bỏ về</span><b id="st-risk">0</b></div>
+    </div>
+
+    <div class="layout">
+      <div class="panel">
+        <table>
+          <thead>
+            <tr>
+              <th class="center" style="width:34px">
+                <input id="select-all" type="checkbox" title="Chọn tất cả dòng đang lọc" />
+              </th>
+              <th>Ngày nhập</th>
+              <th>Họ tên</th>
+              <th>NDKĐDA</th>
+              <th>Ngày dời lại</th>
+              <th>Dự án</th>
+              <th>SĐT</th>
+              <th>Mã NV</th>
+              <th>Tình trạng</th>
+            </tr>
+          </thead>
+          <tbody id="tbody"></tbody>
+        </table>
+        <div id="empty" class="center muted" style="padding: 40px">
+          Chưa có dữ liệu. Hãy import Excel hoặc đồng bộ dữ liệu đang có.
+        </div>
+      </div>
+
+      <div class="panel">
+        <div id="detail-empty" class="center muted" style="margin-top: 80px">
+          Chọn một ứng viên để xem và cập nhật chi tiết.
+        </div>
+        <div id="detail" style="display: none"></div>
+      </div>
+    </div>
+
+    <script src="../../shared/ui/components.js"></script>
+    <script src="../../shared/ui/settings.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
+
+

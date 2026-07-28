@@ -1,0 +1,9 @@
+{
+  "name": "tuyendungvincons",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Website tuyen dung Vincons cho ung vien xem du an va gui thong tin ung tuyen.",
+  "scripts": {
+    "start": "node server.js"
+  }
+}

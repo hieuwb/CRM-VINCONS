@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <title>VINCONS — Cấp mã</title>
+    <link rel="stylesheet" href="../../shared/ui/shared.css" />
+  </head>
+  <body>
+    <div class="appbar">
+      <h1>🆔 VINCONS — Cấp mã</h1>
+      <span class="badge info" id="stat-summary">—</span>
+      <div class="spacer"></div>
+      <button id="btn-import">📥 Import Excel</button>
+      <button id="btn-export">📊 Xuất trình cấp mã</button>
+      <button id="btn-settings">⚙️ Cài đặt</button>
+    </div>
+
+    <div class="toolbar" style="padding: 10px 14px 0">
+      <input
+        class="search"
+        id="search"
+        placeholder="🔍 Tìm theo tên / SĐT / CCCD..."
+      />
+      <span class="chip active" data-filter="today">NTTĐDA ngày chọn</span>
+      <span class="chip" data-filter="doi_ngay">Dời ngày</span>
+      <span class="chip" data-filter="da_ky">Đã ký hợp đồng</span>
+      <span class="chip" data-filter="signed_no_code">Ký HĐ chưa có mã</span>
+      <span class="chip" data-filter="has_code">Đã có mã</span>
+      <span class="chip" data-filter="dang_lam">Đang làm</span>
+      <span class="chip" data-filter="thieu">Thiếu dữ liệu</span>
+      <span class="chip" data-filter="all">Tất cả</span>
+      <select id="report-date" title="Lọc theo ngày thực tế đến dự án (NTTĐDA)"></select>
+      <input
+        id="new-report-date"
+        placeholder="dd.mm.yyyy"
+        title="Nhập ngày báo cáo mới"
+        style="width: 118px"
+      />
+      <button class="btn secondary" id="btn-add-report-date">+ Ngày báo cáo</button>
+      <button class="btn secondary" id="btn-sync-nhap-lieu">Đồng bộ từ Nhập liệu</button>
+      <button class="btn secondary" id="btn-copy-selected">Copy dòng chọn</button>
+      <button class="btn danger" id="btn-delete-selected">Xóa dòng chọn</button>
+      <button class="btn ok" id="btn-save-changes">Lưu thay đổi</button>
+      <span class="badge muted" id="selection-summary">Đã chọn 0</span>
+    </div>
+
+    <div style="padding: 14px">
+      <div class="panel scroll" style="max-height: calc(100vh - 180px)">
+        <table>
+          <thead>
+            <tr>
+              <th class="center" style="width:34px">
+                <input id="select-all" type="checkbox" title="Chọn tất cả dòng đang lọc" />
+              </th>
+              <th>Ngay trinh TD</th>
+              <th>Họ và tên</th>
+              <th>SĐT</th>
+              <th>Dự án</th>
+              <th>Ngày dự kiến đến</th>
+              <th>Ngày thực tế đến</th>
+              <th>Trạng thái</th>
+              <th>Đếm 24h</th>
+              <th>Đã có mã</th>
+              <th>Mã công nhân</th>
+              <th>Ngày có mã</th>
+              <th>Ghi chú</th>
+              <th>Thao tác</th>
+            </tr>
+          </thead>
+          <tbody id="tbody"></tbody>
+        </table>
+        <div id="empty" class="center muted" style="padding: 40px">
+          Chưa có dữ liệu. Bấm <b>📥 Import Excel</b> để nạp file trình tuyển dụng
+          hoặc file theo dõi tình trạng ứng viên.
+        </div>
+      </div>
+    </div>
+
+    <script src="../../shared/ui/components.js"></script>
+    <script src="../../shared/ui/settings.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

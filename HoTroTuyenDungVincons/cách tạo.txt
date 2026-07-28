@@ -1,0 +1,12 @@
+Cách tự tạo thêm công ty/tài khoản/license sau này trên VPS:
+cd /opt/vincons-hr
+
+docker compose exec backend npm run admin:create-company-user -- \
+  --company="Ten cong ty" \
+  --slug="ten-cong-ty" \
+  --email="admin@congty.com" \
+  --password="MatKhauManh" \
+  --name="Ten quan tri" \
+  --seats=10 \
+  --days=365
+Lưu ý quan trọng: license key chỉ hiện một lần khi tạo. Database chỉ lưu mã hash, không lưu key gốc. Và anh nên đổi mật khẩu VPS ngay vì mật khẩu VPS đã gửi qua chat.

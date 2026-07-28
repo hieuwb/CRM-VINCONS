@@ -1,0 +1,118 @@
+﻿<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <title>VINCONS — Phỏng vấn</title>
+    <link rel="stylesheet" href="../../shared/ui/shared.css" />
+  </head>
+  <body>
+    <div class="appbar">
+      <h1>📞 VINCONS — Phỏng vấn</h1>
+      <span class="badge info" id="stat-summary">—</span>
+      <div class="spacer"></div>
+      <button id="btn-sync-summary">Đồng bộ từ Tổng hợp</button>
+      <button id="btn-get">➕ Lấy số điện thoại</button>
+      <button id="btn-settings">⚙️ Cài đặt</button>
+    </div>
+
+    <div class="toolbar" style="padding: 10px 14px 0">
+      <input
+        class="search"
+        id="search"
+        placeholder="🔍 Tìm theo số điện thoại..."
+      />
+      <span class="chip active" data-filter="all">Tất cả</span>
+      <span class="chip" data-filter="uu_tien">Ưu tiên gọi</span>
+      <span class="chip" data-filter="chua_goi">Chưa gọi</span>
+      <span class="chip" data-filter="quan_tam">Quan tâm</span>
+      <span class="chip" data-filter="cho_cccd">Chờ nhận CCCD</span>
+      <span class="chip" data-filter="chua_chuyen">Chưa chuyển nhóm</span>
+      <button class="btn secondary" id="btn-copy-selected">Copy số chọn</button>
+      <button class="btn ok" id="btn-save-changes">Lưu thay đổi</button>
+      <span class="badge muted" id="selection-summary">Đã chọn 0</span>
+    </div>
+
+    <div style="padding: 14px">
+      <div class="panel scroll" style="max-height: calc(100vh - 180px)">
+        <table>
+          <thead>
+            <tr>
+              <th class="center" style="width:34px">
+                <input id="select-all" type="checkbox" title="Chọn tất cả số đang lọc" />
+              </th>
+              <th>Số điện thoại</th>
+              <th>Nguồn</th>
+              <th>Zalo</th>
+              <th>Kết bạn</th>
+              <th>Kết quả gọi</th>
+              <th>Đã nhận CCCD</th>
+              <th>Đã chuyển nhóm nhập liệu</th>
+              <th>Ghi chú</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="tbody"></tbody>
+        </table>
+        <div id="empty" class="center muted" style="padding: 40px">
+          Chưa có số điện thoại. Bấm <b>➕ Lấy số điện thoại</b> để lấy từ
+          Facebook / TikTok hoặc nhập danh sách.
+        </div>
+      </div>
+    </div>
+
+    <!-- MODAL lay SDT -->
+    <div class="modal-bg" id="get-modal">
+      <div class="modal">
+        <div class="row" style="justify-content: space-between">
+          <h2 style="margin: 0; color: var(--brand-dark)">
+            ➕ Lấy số điện thoại
+          </h2>
+          <button class="btn secondary" id="get-close">Đóng</button>
+        </div>
+
+        <h2 class="section">1. Từ Facebook (comment + tin nhắn Page)</h2>
+        <div class="row" style="flex-wrap: wrap">
+          <button class="btn secondary" id="fb-load">
+            📝 Tải bài viết (lấy comment)
+          </button>
+          <button class="btn secondary" id="fb-messenger">
+            💬 Lấy SĐT từ tin nhắn Messenger
+          </button>
+          <span id="fb-status" class="small muted"></span>
+        </div>
+        <div id="fb-posts" style="margin-top: 8px"></div>
+
+        <h2 class="section">2. Từ TikTok / dán comment</h2>
+        <textarea
+          id="tiktok-text"
+          rows="4"
+          placeholder="Dán nội dung comment chứa số điện thoại..."
+        ></textarea>
+        <button
+          class="btn secondary"
+          id="tiktok-extract"
+          style="margin-top: 6px"
+        >
+          Trích số điện thoại
+        </button>
+
+        <h2 class="section">3. Nhập danh sách thủ công / CSV</h2>
+        <textarea
+          id="manual-text"
+          rows="4"
+          placeholder="Mỗi dòng 1 số, hoặc ngăn cách bằng dấu phẩy..."
+        ></textarea>
+        <button class="btn" id="manual-import" style="margin-top: 6px">
+          Lọc & nhập
+        </button>
+
+        <div id="get-log" class="small" style="margin-top: 12px"></div>
+      </div>
+    </div>
+
+    <script src="../../shared/ui/components.js"></script>
+    <script src="../../shared/ui/settings.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
+

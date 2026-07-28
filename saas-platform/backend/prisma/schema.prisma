@@ -1,0 +1,518 @@
+generator client {
+  provider      = "prisma-client-js"
+  binaryTargets = ["native", "linux-musl-openssl-3.0.x"]
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole {
+  SUPER_ADMIN
+  COMPANY_OWNER
+  LEADER
+  RECRUITER
+}
+
+enum CandidateStatus {
+  NEW
+  CALLING
+  APPOINTED
+  RESCHEDULED
+  ON_THE_WAY
+  ARRIVED
+  SIGNED_CONTRACT
+  WAITING_EMPLOYEE_CODE
+  HAS_EMPLOYEE_CODE
+  WORKING
+  REJECTED
+  DROPPED
+  CUSTOM
+}
+
+enum LockStatus {
+  ACTIVE
+  RELEASED
+  EXPIRED
+}
+
+enum IntegrationProvider {
+  FACEBOOK
+  OPENAI
+  CLAUDE
+  GEMINI
+  ZALO
+  TIKTOK
+}
+
+enum LicenseStatus {
+  ACTIVE
+  SUSPENDED
+  EXPIRED
+  REVOKED
+}
+
+model Company {
+  id        String   @id @default(uuid())
+  name      String
+  slug      String   @unique
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  users        User[]
+  candidates   Candidate[]
+  projects     Project[]
+  integrations IntegrationCredential[]
+  licenses     LicenseKey[]
+  licenseActivations LicenseActivation[]
+  facebookConversations FacebookConversation[]
+  facebookMessages      FacebookMessage[]
+  marketingPosts        MarketingPost[]
+  marketingCampaigns    MarketingCampaign[]
+  marketingAdMetrics    MarketingAdMetric[]
+  marketingSourcePages  MarketingSourcePage[]
+  marketingSourcePosts  MarketingSourcePost[]
+}
+
+model User {
+  id                  String    @id @default(uuid())
+  companyId           String?
+  company             Company?  @relation(fields: [companyId], references: [id])
+  email               String    @unique
+  fullName            String
+  passwordHash        String
+  role                UserRole
+  isActive            Boolean   @default(true)
+  refreshTokenHash    String?
+  lastLoginAt         DateTime?
+  createdAt           DateTime  @default(now())
+  updatedAt           DateTime  @updatedAt
+
+  assignedCandidates  Candidate[] @relation("CandidateAssignee")
+  comments            Comment[]
+  callLogs            CallLog[]
+  activityLogs        ActivityLog[]
+  locks               CandidateLock[]
+  licenseActivations  LicenseActivation[]
+  assignedFacebookConversations FacebookConversation[] @relation("FacebookConversationAssignee")
+
+  @@index([companyId, role])
+}
+
+model Project {
+  id        String   @id @default(uuid())
+  companyId String
+  company   Company  @relation(fields: [companyId], references: [id])
+  name      String
+  province  String?
+  battalion String?
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  candidates Candidate[]
+
+  @@unique([companyId, name, battalion])
+  @@index([companyId, isActive])
+}
+
+model Candidate {
+  id                   String          @id @default(uuid())
+  companyId            String
+  company              Company         @relation(fields: [companyId], references: [id])
+  projectId            String?
+  project              Project?        @relation(fields: [projectId], references: [id])
+  assigneeId           String?
+  assignee             User?           @relation("CandidateAssignee", fields: [assigneeId], references: [id])
+  fullName             String
+  birthYear            String?
+  birthday             String?
+  gender               String?
+  phone                String?
+  hometown             String?
+  cccd                 String?
+  cccdIssuedDate       String?
+  cccdIssuedPlace      String?
+  permanentAddress     String?
+  currentAddress       String?
+  bankAccount          String?
+  bankName             String?
+  skill                String?
+  secondarySkill       String?
+  grade                String?
+  salaryNet            Int?
+  expectedArrivalDate  DateTime?
+  actualArrivalDate    DateTime?
+  workStartDate        DateTime?
+  employeeCode         String?
+  jobTitle             String?
+  status               CandidateStatus @default(NEW)
+  customStatus         String?
+  note                 String?
+  source               String?
+  version              Int             @default(1)
+  createdAt            DateTime        @default(now())
+  updatedAt            DateTime        @updatedAt
+  deletedAt            DateTime?
+
+  comments             Comment[]
+  callLogs             CallLog[]
+  ocrRecords           OCRRecord[]
+  files                FileAsset[]
+  timeline             TimelineEvent[]
+  locks                CandidateLock[]
+  notifications        Notification[]
+
+  @@index([companyId, status])
+  @@index([companyId, phone])
+  @@index([companyId, cccd])
+  @@index([companyId, updatedAt])
+}
+
+model Comment {
+  id          String    @id @default(uuid())
+  companyId   String
+  candidateId String
+  candidate   Candidate @relation(fields: [candidateId], references: [id])
+  userId      String
+  user        User      @relation(fields: [userId], references: [id])
+  body        String
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  @@index([companyId, candidateId, createdAt])
+}
+
+model CallLog {
+  id          String    @id @default(uuid())
+  companyId   String
+  candidateId String
+  candidate   Candidate @relation(fields: [candidateId], references: [id])
+  userId      String
+  user        User      @relation(fields: [userId], references: [id])
+  result      String
+  note        String?
+  calledAt    DateTime  @default(now())
+
+  @@index([companyId, candidateId, calledAt])
+}
+
+model OCRRecord {
+  id          String    @id @default(uuid())
+  companyId   String
+  candidateId String?
+  candidate   Candidate? @relation(fields: [candidateId], references: [id])
+  provider    String
+  rawText     String?
+  jsonResult  Json?
+  filePath    String?
+  createdAt   DateTime @default(now())
+
+  @@index([companyId, candidateId])
+}
+
+model FileAsset {
+  id          String    @id @default(uuid())
+  companyId   String
+  candidateId String?
+  candidate   Candidate? @relation(fields: [candidateId], references: [id])
+  category    String
+  originalName String
+  mimeType    String
+  size        Int
+  storagePath String
+  createdAt   DateTime @default(now())
+
+  @@index([companyId, candidateId, category])
+}
+
+model Notification {
+  id          String    @id @default(uuid())
+  companyId   String
+  candidateId String?
+  candidate   Candidate? @relation(fields: [candidateId], references: [id])
+  userId      String?
+  title       String
+  body        String
+  readAt      DateTime?
+  createdAt   DateTime @default(now())
+
+  @@index([companyId, userId, readAt])
+}
+
+model CandidateLock {
+  id          String     @id @default(uuid())
+  companyId   String
+  candidateId String
+  candidate   Candidate  @relation(fields: [candidateId], references: [id])
+  userId      String
+  user        User       @relation(fields: [userId], references: [id])
+  status      LockStatus @default(ACTIVE)
+  expiresAt   DateTime
+  createdAt   DateTime   @default(now())
+  releasedAt  DateTime?
+
+  @@index([companyId, candidateId, status])
+}
+
+model TimelineEvent {
+  id          String    @id @default(uuid())
+  companyId   String
+  candidateId String
+  candidate   Candidate @relation(fields: [candidateId], references: [id])
+  type        String
+  title       String
+  payload     Json?
+  createdById String?
+  createdAt   DateTime  @default(now())
+
+  @@index([companyId, candidateId, createdAt])
+}
+
+model ActivityLog {
+  id        String   @id @default(uuid())
+  companyId String
+  userId    String?
+  user      User?    @relation(fields: [userId], references: [id])
+  action    String
+  entity    String
+  entityId  String?
+  before    Json?
+  after     Json?
+  ip        String?
+  createdAt DateTime @default(now())
+
+  @@index([companyId, entity, entityId])
+  @@index([companyId, createdAt])
+}
+
+model IntegrationCredential {
+  id              String              @id @default(uuid())
+  companyId       String
+  company         Company             @relation(fields: [companyId], references: [id])
+  provider        IntegrationProvider
+  displayName     String?
+  encryptedSecret String
+  metadata        Json?
+  isActive        Boolean             @default(true)
+  lastCheckedAt   DateTime?
+  lastStatus      String?
+  createdAt       DateTime            @default(now())
+  updatedAt       DateTime            @updatedAt
+
+  @@unique([companyId, provider, displayName])
+  @@index([companyId, provider, isActive])
+}
+
+model FacebookConversation {
+  id             String    @id @default(uuid())
+  companyId      String
+  company        Company   @relation(fields: [companyId], references: [id])
+  pageId         String
+  pageName       String?
+  psid           String
+  senderName     String?
+  status         String    @default("NEW")
+  needsHuman     Boolean   @default(false)
+  difficultReason String?
+  assignedUserId String?
+  assignedUser   User?     @relation("FacebookConversationAssignee", fields: [assignedUserId], references: [id])
+  lastMessage    String?
+  lastMessageAt  DateTime?
+  lastInboundAt  DateTime?
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+
+  messages       FacebookMessage[]
+
+  @@unique([companyId, pageId, psid])
+  @@index([companyId, status, lastMessageAt])
+  @@index([companyId, needsHuman, lastMessageAt])
+}
+
+model FacebookMessage {
+  id             String   @id @default(uuid())
+  companyId      String
+  company        Company  @relation(fields: [companyId], references: [id])
+  conversationId String
+  conversation   FacebookConversation @relation(fields: [conversationId], references: [id])
+  facebookMid    String?
+  direction      String
+  senderId       String?
+  senderName     String?
+  text           String?
+  attachments    Json?
+  sentByUserId   String?
+  createdAt      DateTime @default(now())
+
+  @@unique([companyId, facebookMid])
+  @@index([companyId, conversationId, createdAt])
+}
+
+model MarketingPost {
+  id             String    @id @default(uuid())
+  companyId      String
+  company        Company   @relation(fields: [companyId], references: [id])
+  pageId         String
+  pageName       String?
+  content        String
+  mediaUrl       String?
+  status         String    @default("DRAFT")
+  scheduledAt    DateTime?
+  publishedAt    DateTime?
+  facebookPostId String?
+  createdById    String?
+  metrics        Json?
+  note           String?
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+
+  campaigns      MarketingCampaign[]
+
+  @@index([companyId, status, scheduledAt])
+  @@index([companyId, pageId, createdAt])
+}
+
+model MarketingCampaign {
+  id                String    @id @default(uuid())
+  companyId         String
+  company           Company   @relation(fields: [companyId], references: [id])
+  postId            String?
+  post              MarketingPost? @relation(fields: [postId], references: [id])
+  name              String
+  objective         String    @default("MESSAGES")
+  status            String    @default("DRAFT")
+  specialAdCategory String    @default("EMPLOYMENT")
+  adAccountId       String?
+  dailyBudget       Int?
+  totalBudget       Int?
+  startAt           DateTime?
+  endAt             DateTime?
+  targetNote        String?
+  creativeText      String?
+  facebookCampaignId String?
+  facebookAdSetId    String?
+  facebookAdId       String?
+  metrics           Json?
+  note              String?
+  createdById       String?
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
+
+  metricRows        MarketingAdMetric[]
+
+  @@index([companyId, status, createdAt])
+  @@index([companyId, adAccountId])
+}
+
+model MarketingAdMetric {
+  id              String   @id @default(uuid())
+  companyId       String
+  company         Company  @relation(fields: [companyId], references: [id])
+  campaignId      String
+  campaign        MarketingCampaign @relation(fields: [campaignId], references: [id])
+  metricDate      DateTime @default(now())
+  spend           Int      @default(0)
+  impressions     Int      @default(0)
+  reach           Int      @default(0)
+  clicks          Int      @default(0)
+  messages        Int      @default(0)
+  comments        Int      @default(0)
+  phoneLeads      Int      @default(0)
+  appointed       Int      @default(0)
+  arrived         Int      @default(0)
+  signedContracts Int      @default(0)
+  workingCount    Int      @default(0)
+  note            String?
+  createdById     String?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  @@index([companyId, campaignId, metricDate])
+  @@index([companyId, metricDate])
+}
+
+model MarketingSourcePage {
+  id           String   @id @default(uuid())
+  companyId    String
+  company      Company  @relation(fields: [companyId], references: [id])
+  pageId       String
+  pageName     String?
+  pageUrl      String?
+  isActive     Boolean  @default(true)
+  lastPulledAt DateTime?
+  note         String?
+  createdById  String?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  posts        MarketingSourcePost[]
+
+  @@unique([companyId, pageId])
+  @@index([companyId, isActive])
+}
+
+model MarketingSourcePost {
+  id             String   @id @default(uuid())
+  companyId      String
+  company        Company  @relation(fields: [companyId], references: [id])
+  sourcePageId   String
+  sourcePage     MarketingSourcePage @relation(fields: [sourcePageId], references: [id])
+  facebookPostId String
+  sourceUrl      String?
+  message        String?
+  mediaUrl       String?
+  mediaType      String?
+  raw            Json?
+  status         String   @default("NEW")
+  postedAt       DateTime?
+  remixedPostId  String?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  @@unique([companyId, facebookPostId])
+  @@index([companyId, status, postedAt])
+  @@index([companyId, sourcePageId, postedAt])
+}
+
+model LicenseKey {
+  id          String        @id @default(uuid())
+  companyId   String
+  company     Company       @relation(fields: [companyId], references: [id])
+  keyHash     String        @unique
+  keyPrefix   String
+  status      LicenseStatus @default(ACTIVE)
+  seatLimit   Int           @default(5)
+  expiresAt   DateTime?
+  issuedTo    String?
+  note        String?
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+  revokedAt   DateTime?
+  activations LicenseActivation[]
+
+  @@index([companyId, status])
+  @@index([keyPrefix])
+}
+
+model LicenseActivation {
+  id          String     @id @default(uuid())
+  companyId   String
+  company     Company    @relation(fields: [companyId], references: [id])
+  licenseId   String
+  license     LicenseKey @relation(fields: [licenseId], references: [id])
+  userId      String?
+  user        User?      @relation(fields: [userId], references: [id])
+  deviceId    String
+  deviceName  String?
+  isActive    Boolean    @default(true)
+  firstSeenAt DateTime   @default(now())
+  lastSeenAt  DateTime   @default(now())
+  note        String?
+
+  @@unique([companyId, deviceId])
+  @@index([licenseId, isActive])
+  @@index([companyId, isActive])
+}

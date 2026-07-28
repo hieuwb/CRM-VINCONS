@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <title>VINCONS — Nhập liệu</title>
+    <link rel="stylesheet" href="../../shared/ui/shared.css" />
+  </head>
+  <body>
+    <div class="appbar">
+      <h1>📋 VINCONS — Nhập liệu</h1>
+      <span class="badge info" id="stat-summary">—</span>
+      <div class="spacer"></div>
+      <button id="btn-intake">📥 Nhập nhanh từ tin nhắn / ảnh</button>
+      <button id="btn-import-excel">📥 Import Excel cũ</button>
+      <button id="btn-candidates">📋 Theo dõi ứng viên</button>
+      <button id="btn-zalo">📲 Lấy từ Zalo OA</button>
+      <button id="btn-export">📊 Xuất Excel trình tuyển dụng</button>
+      <button id="btn-settings">⚙️ Cài đặt</button>
+    </div>
+
+    <div class="toolbar" style="padding: 10px 14px 0">
+      <input
+        class="search"
+        id="search"
+        placeholder="🔍 Tìm theo tên / SĐT / CCCD..."
+      />
+      <span class="chip active" data-filter="all">Tất cả</span>
+      <span class="chip" data-filter="cho_nhap">Chờ nhập</span>
+      <span class="chip" data-filter="luu_tam">Lưu tạm</span>
+      <span class="chip" data-filter="can_bo_sung">Cần bổ sung</span>
+      <span class="chip" data-filter="san_sang">Sẵn sàng xuất</span>
+      <select id="report-date" title="Trang báo cáo theo ngày"></select>
+      <input
+        id="new-report-date"
+        placeholder="dd.mm.yyyy"
+        title="Nhập ngày báo cáo mới"
+        style="width: 118px"
+      />
+      <button class="btn secondary" id="btn-add-report-date">+ Ngày báo cáo</button>
+      <button class="btn secondary" id="btn-new">+ Hồ sơ mới</button>
+      <button class="btn secondary" id="btn-copy-current">Copy hồ sơ</button>
+      <button class="btn secondary" id="btn-copy-report">Copy ngày đang xem</button>
+      <button class="btn secondary" id="btn-paste-workers">Dán sang ngày đang xem</button>
+    </div>
+
+    <div class="three-col">
+      <!-- COT TRAI: danh sach ho so -->
+      <div class="panel" id="list-panel">
+        <div class="muted small" style="margin-bottom: 8px">Hồ sơ chờ nhập</div>
+        <div id="worker-list"></div>
+      </div>
+
+      <!-- GIUA: form -->
+      <div class="panel" id="form-panel">
+        <div id="form-empty" class="center muted" style="margin-top: 80px">
+          Chọn một hồ sơ bên trái, hoặc bấm <b>+ Hồ sơ mới</b> /
+          <b>Nhập nhanh</b>.
+        </div>
+        <div id="form-wrap" style="display: none"></div>
+      </div>
+
+      <!-- PHAI: canh bao + CCCD + hanh dong -->
+      <div class="panel" id="side-panel">
+        <h2 class="section">Trạng thái CCCD</h2>
+        <div id="cccd-status"></div>
+        <h2 class="section">Cảnh báo thiếu / sai</h2>
+        <div id="warnings"><span class="muted small">—</span></div>
+        <h2 class="section">Hành động</h2>
+        <div class="col">
+          <button class="btn warn" id="btn-save-temp">💾 Lưu tạm</button>
+          <button class="btn secondary" id="btn-need-more">
+            ⚠️ Cần bổ sung
+          </button>
+          <button class="btn ok" id="btn-ready">✅ Sẵn sàng xuất Excel</button>
+          <button class="btn danger" id="btn-delete" style="margin-top: 20px">
+            🗑️ Xóa hồ sơ
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODAL: Theo doi ung vien -->
+    <div class="modal-bg" id="candidate-modal">
+      <div class="modal" style="width: min(1180px, 96vw)">
+        <div class="row" style="justify-content: space-between">
+          <h2 style="margin: 0; color: var(--brand-dark)">
+            📋 Theo dõi ứng viên
+          </h2>
+          <button class="btn secondary" id="candidate-close">Đóng</button>
+        </div>
+        <div class="row" style="margin: 12px 0">
+          <button class="btn" id="candidate-import">📥 Import Excel tình trạng</button>
+          <input
+            class="search"
+            id="candidate-search"
+            placeholder="Tìm theo tên / SĐT / CCCD / mã NV..."
+          />
+          <span class="badge info" id="candidate-summary">—</span>
+        </div>
+        <div class="scroll" style="max-height: 62vh">
+          <table>
+            <thead>
+              <tr>
+                <th>STT</th>
+                <th>Dự án</th>
+                <th>Mã nhân viên</th>
+                <th>Họ và tên</th>
+                <th>Chức danh</th>
+                <th>Số CMND/Hộ chiếu</th>
+                <th>Ngày trình tuyển dụng</th>
+                <th>Ngày đến dự án</th>
+                <th>Ngày vào làm việc</th>
+                <th>Điện thoại di động</th>
+                <th>Tình trạng</th>
+                <th>Cán bộ PT LLTC</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="candidate-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODAL: Nhap nhanh -->
+    <div class="modal-bg" id="intake-modal">
+      <div class="modal">
+        <div class="row" style="justify-content: space-between">
+          <h2 style="margin: 0; color: var(--brand-dark)">
+            📥 Nhập nhanh từ tin nhắn / ảnh
+          </h2>
+          <button class="btn secondary" id="intake-close">Đóng</button>
+        </div>
+        <p class="small muted">
+          Dán toàn bộ tin nhắn công nhân gửi (họ tên, SĐT, STK, tay nghề, địa
+          chỉ... — có thể viết tắt, sai chính tả) và <b>dán nhiều ảnh</b> (CCCD
+          trước/sau, ảnh STK). Phần mềm đọc (AI + quy tắc) rồi tự điền form.
+          Nếu dán nhiều hồ sơ cùng lúc, ngăn từng hồ sơ bằng <b>//</b>.
+          <b>Ảnh CCCD không hiển thị</b>, chỉ lưu mã hóa.
+        </p>
+        <label class="field"
+          >Tin nhắn văn bản
+          <textarea
+            id="intake-text"
+            rows="6"
+            placeholder="VD:&#10;Số tài khoản: 999988887777666&#10;Nguyễn Văn A. Agribank&#10;Điện thoại 0912345678&#10;Thợ hàn bậc 3"
+          ></textarea>
+        </label>
+        <div
+          id="drop-zone"
+          tabindex="0"
+          style="
+            margin-top: 10px;
+            border: 2px dashed var(--border);
+            border-radius: 10px;
+            padding: 18px;
+            text-align: center;
+            cursor: pointer;
+            background: var(--info-bg);
+          "
+        >
+          📋 <b>Dán ảnh (Ctrl+V)</b> · kéo-thả · hoặc bấm để
+          <b>chọn nhiều ảnh</b><br />
+          <span class="small muted"
+            >CCCD mặt trước + mặt sau + ảnh STK — dán/chọn cùng lúc</span
+          >
+        </div>
+        <input
+          type="file"
+          id="file-multi"
+          accept="image/*"
+          multiple
+          style="display: none"
+        />
+        <div
+          id="img-list"
+          class="row"
+          style="flex-wrap: wrap; margin-top: 10px"
+        ></div>
+        <div class="row" style="justify-content: flex-end; margin-top: 16px">
+          <button class="btn big" id="intake-process">
+            ⚙️ Đọc & tạo hồ sơ
+          </button>
+        </div>
+        <div
+          id="intake-log"
+          class="small muted"
+          style="margin-top: 10px; white-space: pre-line"
+        ></div>
+      </div>
+    </div>
+
+    <!-- MODAL: Lay tu Zalo OA -->
+    <div class="modal-bg" id="zalo-modal">
+      <div class="modal">
+        <div class="row" style="justify-content: space-between">
+          <h2 style="margin: 0; color: var(--brand-dark)">
+            📲 Lấy hồ sơ từ Zalo OA
+          </h2>
+          <button class="btn secondary" id="zalo-close">Đóng</button>
+        </div>
+        <p class="small muted">
+          Công nhân gửi tin nhắn / ảnh CCCD vào <b>Zalo OA</b> của bạn. Bấm
+          <b>Tải lại</b> để lấy danh sách người vừa nhắn, rồi <b>Tạo hồ sơ</b> —
+          phần mềm tự OCR ảnh + đọc tin nhắn + đổi địa chỉ. (Cấu hình token OA
+          trong ⚙️ Cài đặt.)
+        </p>
+        <div class="row" style="margin-bottom: 8px">
+          <button class="btn secondary" id="zalo-reload">
+            🔄 Tải lại danh sách
+          </button>
+          <span id="zalo-status" class="small muted"></span>
+        </div>
+        <div id="zalo-list" class="scroll" style="max-height: 50vh"></div>
+      </div>
+    </div>
+
+    <script src="../../shared/ui/components.js"></script>
+    <script src="../../shared/ui/settings.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

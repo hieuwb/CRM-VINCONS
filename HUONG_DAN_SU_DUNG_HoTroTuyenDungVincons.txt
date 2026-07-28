@@ -1,0 +1,99 @@
+HUONG DAN SU DUNG HoTroTuyenDungVincons
+
+Tai lieu nay danh cho nguoi dung chi quen Excel, khong can biet IT.
+
+1. BO PHAN MEM GOM 4 PHAN
+
+- VINCONS Phong van: lay/lap danh sach so dien thoai, loc so, theo doi goi dien.
+- VINCONS Nhap lieu: nhap ho so, doc tin nhan/anh CCCD/anh tai khoan, xuat Excel tuyen dung.
+- VINCONS Cap ma: import Excel nhap lieu, theo doi ky hop dong/cap ma, chi xuat nguoi da ky hop dong.
+- VINCONS Tong hop: tong hop theo tuan/thang, cap nhat tinh trang ung vien va ghi chu.
+
+2. CACH MO
+
+- Giai nen HoTroTuyenDungVincons.zip.
+- Mo thu muc HoTroTuyenDungVincons.
+- Mo thu muc phan mem can dung:
+  + 01-VINCONS-Phong-van
+  + 02-VINCONS-Nhap-lieu
+  + 03-VINCONS-Cap-ma
+  + 04-VINCONS-Tong-hop
+- Bam dup vao file .exe trong thu muc do.
+- Neu Windows canh bao, bam More info/Thong tin them, sau do Run anyway/Van chay.
+
+3. VE AI KEY, FACEBOOK TOKEN, ZALO TOKEN
+
+Ban khong can tu hieu ky thuat ve key.
+
+- AI key: dung de doc anh CCCD, doc tin nhan lon xon, doi dia chi.
+- Facebook token: dung de lay binh luan/tin nhan tu Page Facebook.
+- Zalo token: dung de lay tin nhan tu Zalo OA.
+
+Neu chua co key, van co the nhap thu cong va import/xuat Excel. Mot so chuc nang tu dong se bao thieu key.
+
+Neu dung ca 4 phan mem tren cung mot may, hay nhap key trong phan mem nao can dung chuc nang do.
+Vi du: Facebook token nhap trong VINCONS Phong van; AI key doc CCCD nhap trong VINCONS Nhap lieu.
+
+4. NHAP KEY
+
+- Mo phan mem.
+- Bam Cai dat.
+- Dan key/token vao dung muc.
+- Bam Luu cai dat.
+
+Key duoc luu rieng tren may dang dung.
+
+5. QUY TRINH DE XUAT
+
+Phong van:
+- Mo VINCONS Phong van.
+- Lay/import so dien thoai.
+- Loc so va theo doi trang thai goi.
+
+Nhap lieu:
+- Mo VINCONS Nhap lieu.
+- Bam Nhap nhanh tu tin nhan / anh.
+- Dan tin nhan, dan/chon anh CCCD va anh tai khoan.
+- Bam Doc & tao ho so.
+- Kiem tra lai thong tin.
+- Bam San sang xuat Excel.
+- Bam Xuat Excel trinh tuyen dung.
+
+Neu dan nhieu ho so cung luc, ngan cach bang //.
+
+Cap ma:
+- Mo VINCONS Cap ma.
+- Bam Import Excel.
+- Chon file Excel tu nhap lieu.
+- Cap nhat tinh trang da ky hop dong.
+- Nhap ma cong nhan neu co.
+- Bam Xuat trinh cap ma.
+- Phan mem chi xuat nguoi da ky hop dong.
+
+Tong hop:
+- Mo VINCONS Tong hop.
+- Bam Dong bo du lieu dang co hoac Import Excel.
+- Xem theo tuan/thang.
+- Click ung vien de xem/sua chi tiet.
+- Cap nhat tinh trang, tinh trang gioi thieu, ghi chu.
+- Xuat Excel tong hop khi can.
+
+6. LUU Y
+
+- Ten HOANG ANH se duoc chuan hoa thanh Hoang Anh.
+- SDT, CCCD, so tai khoan khi xuat Excel se giu dung dang de copy khong loi.
+- CCCD la nguon chuan nhat cho ten, ngay sinh, so CCCD, noi cap.
+- Phu tro khong co bac luong, luong net 14.000.000.
+- Nhap luong 19 se hieu la 19.000.000.
+
+7. KHI GAP LOI
+
+- Bao thieu key: vao Cai dat kiem tra key/token, hoac hoi nguoi quan ly.
+- Excel mo bao loi: xuat lai file, khong tu sua cau truc file mau.
+- CCCD doc sai: chup lai anh ro hon, du sang, khong loa.
+- Tong hop khong thay du lieu: bam Dong bo du lieu dang co hoac import lai Excel.
+
+8. KHONG GUI KEM DATA
+
+Khi gui cho nguoi khac, chi gui HoTroTuyenDungVincons.zip.
+Khong gui thu muc data neu trong do co API key, token, ho so ung vien, anh CCCD, file Excel da xuat.

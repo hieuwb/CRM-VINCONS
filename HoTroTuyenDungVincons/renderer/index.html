@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <title>HoTroTuyenDungVincons by Phan Minh Hi&#7871;u</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="tabs" id="app-tabs">
+      <div class="brand">
+        <img src="../assets/logo.jpg" alt="HoTroTuyenDungVincons" />
+        <span>HoTroTuyenDungVincons</span>
+        <small>by Phan Minh Hi&#7871;u</small>
+      </div>
+      <button class="tab" data-tab="dashboard">Dashboard</button>
+      <button class="tab" data-tab="phong-van">Phong van</button>
+      <button class="tab active" data-tab="nhap-lieu">Nhap lieu</button>
+      <button class="tab" data-tab="cap-ma">Cap ma</button>
+      <button class="tab" data-tab="tong-hop">Tong hop</button>
+      <button class="tab" data-tab="cskh">CSKH</button>
+      <button class="tab" data-tab="marketing">ADS</button>
+      <div class="spacer"></div>
+      <div class="license-pill" id="license-pill"></div>
+      <div class="user-pill" id="user-pill"></div>
+      <button class="logout compact" id="btn-release-memory">Giai phong RAM</button>
+      <button class="logout hidden" id="btn-users">Quan ly user</button>
+      <button class="logout" id="btn-change-password">Doi mat khau</button>
+      <button class="logout" id="btn-logout">Dang xuat</button>
+    </header>
+
+    <main class="dashboard-screen hidden" id="dashboard-screen">
+      <section class="dashboard-head">
+        <div>
+          <h2>Dashboard tuyển dụng</h2>
+          <p>Thống kê theo ngày, tuần, tháng từ dữ liệu Nhập liệu, Cấp mã và Tổng hợp.</p>
+        </div>
+        <div class="dashboard-filters">
+          <select id="dashboard-period">
+            <option value="day">Theo ngày</option>
+            <option value="week">Theo tuần</option>
+            <option value="month">Theo tháng</option>
+            <option value="all">Tất cả</option>
+          </select>
+          <input id="dashboard-date" type="date" />
+          <button class="mini-button primary" id="btn-dashboard-refresh">Làm mới</button>
+        </div>
+      </section>
+      <section class="dashboard-cards">
+        <article class="dashboard-card"><span>Tổng hồ sơ</span><strong id="dash-total">0</strong></article>
+        <article class="dashboard-card"><span>Trình tuyển dụng</span><strong id="dash-recruit">0</strong></article>
+        <article class="dashboard-card"><span>Trình cấp mã</span><strong id="dash-code-submit">0</strong></article>
+        <article class="dashboard-card"><span>Có mã</span><strong id="dash-has-code">0</strong></article>
+        <article class="dashboard-card"><span>Nhận việc</span><strong id="dash-onboard">0</strong></article>
+        <article class="dashboard-card danger"><span>Từ chối</span><strong id="dash-reject">0</strong></article>
+      </section>
+      <section class="dashboard-body">
+        <div class="dashboard-panel">
+          <div class="panel-title-row">
+            <h3>Chi tiết theo dự án</h3>
+            <span id="dashboard-range">-</span>
+          </div>
+          <div class="dashboard-table" id="dashboard-projects"></div>
+        </div>
+        <div class="dashboard-panel">
+          <div class="panel-title-row">
+            <h3>Tình trạng cuối</h3>
+            <span id="dashboard-total-label">0 hồ sơ</span>
+          </div>
+          <div class="dashboard-table" id="dashboard-statuses"></div>
+        </div>
+      </section>
+      <div class="login-error" id="dashboard-error"></div>
+    </main>
+
+    <main class="cskh-screen hidden" id="cskh-screen">
+      <aside class="cskh-sidebar">
+        <div class="cskh-title-row">
+          <h2>CSKH Facebook</h2>
+          <span class="cskh-badge" id="cskh-count">0</span>
+        </div>
+        <div class="cskh-actions">
+          <button class="mini-button primary" id="btn-cskh-sync-token">Dong bo token</button>
+          <button class="mini-button" id="btn-cskh-sync-ai" disabled title="Bot CSKH dang dung cau tra loi co dinh, khong ton token AI.">Bot co dinh</button>
+          <button class="mini-button" id="btn-cskh-pull">Lay tin moi</button>
+        </div>
+        <div class="cskh-filter">
+          <button class="mini-button primary" data-cskh-filter="">Tat ca</button>
+          <button class="mini-button danger" data-cskh-filter="needsHuman">Tin kho</button>
+          <button class="mini-button" data-cskh-filter="NEW">Moi</button>
+          <button class="mini-button" data-cskh-filter="REPLIED">Da tra loi</button>
+        </div>
+        <div class="login-error" id="cskh-error"></div>
+        <div class="cskh-list" id="cskh-list"></div>
+      </aside>
+      <section class="cskh-chat">
+        <div class="cskh-chat-head">
+          <div>
+            <strong id="cskh-chat-name">Chon mot hoi thoai</strong>
+            <span id="cskh-chat-meta"></span>
+          </div>
+          <div class="cskh-chat-actions">
+            <button class="mini-button danger" id="btn-cskh-mark-hard">Bao tin kho</button>
+            <button class="mini-button" id="btn-cskh-done">Da xu ly</button>
+          </div>
+        </div>
+        <div class="cskh-messages" id="cskh-messages">
+          <div class="empty-state">Chon ung vien ben trai de xem noi dung va tra loi.</div>
+        </div>
+        <form class="cskh-reply" id="cskh-reply-form">
+          <div class="cskh-reply-box">
+            <label for="cskh-reply-text">Tra loi Messenger</label>
+            <textarea id="cskh-reply-text" placeholder="Nhap noi dung tra loi roi bam Gui..."></textarea>
+          </div>
+          <button class="login-button small" type="submit">Gui</button>
+        </form>
+      </section>
+    </main>
+
+    <main class="marketing-screen hidden" id="marketing-screen">
+      <section class="marketing-panel">
+        <div class="marketing-head">
+          <div>
+            <h2>ADS Manager</h2>
+            <p>Quan ly chi phi chay quang cao tu cac bai da co tren Page. Dang bai va tuong tac se tach sang extension Chrome.</p>
+          </div>
+          <button class="mini-button primary" id="btn-marketing-reload">Tai lai</button>
+        </div>
+        <div class="marketing-summary" id="marketing-summary"></div>
+        <div class="ads-note">
+          <strong>Nguyen tac:</strong> app nay chi theo doi va toi uu chi phi ADS. Moi bai dang/tin nhan/tuong tac se do extension Chrome gom ve sau.
+        </div>
+        <form class="marketing-form" id="marketing-post-form">
+          <label>
+            Page
+            <select id="marketing-page"></select>
+          </label>
+          <label>
+            Link bai dang
+            <input id="marketing-media-url" placeholder="https://facebook.com/..." />
+          </label>
+          <label>
+            Ngay ghi nhan
+            <input id="marketing-scheduled-at" type="datetime-local" />
+          </label>
+          <label class="wide">
+            Noi dung tom tat bai dang
+            <textarea id="marketing-content" placeholder="Dan caption/tom tat bai dang can chay ADS..."></textarea>
+          </label>
+          <button class="login-button small" type="submit">Luu bai ADS</button>
+        </form>
+        <div class="login-error" id="marketing-error"></div>
+        <h3 class="panel-subtitle">Bai/Page co the chay ADS</h3>
+        <div class="marketing-table" id="marketing-posts"></div>
+      </section>
+
+      <section class="marketing-panel">
+        <div class="marketing-head">
+          <div>
+            <h2>ADS tuyen dung</h2>
+            <p>Lap chien dich tu bai dang, cap nhat so lieu moi ngay de phan mem goi y toi uu ngan sach.</p>
+          </div>
+        </div>
+        <form class="marketing-form ads" id="marketing-campaign-form">
+          <label>
+            Ten chien dich
+            <input id="ads-name" placeholder="VD: Tuyen tho cop pha Hau Nghia" />
+          </label>
+          <label>
+            Bai dang gan ADS
+            <select id="ads-post"></select>
+          </label>
+          <label>
+            Muc tieu
+            <select id="ads-objective">
+              <option value="MESSAGES">Tin nhan</option>
+              <option value="LEADS">Form lead</option>
+              <option value="TRAFFIC">Ve website</option>
+            </select>
+          </label>
+          <label>
+            Ngan sach/ngay
+            <input id="ads-daily-budget" type="number" min="0" step="10000" placeholder="200000" />
+          </label>
+          <label>
+            Ad Account ID
+            <input id="ads-account" placeholder="act_..." />
+          </label>
+          <label class="wide">
+            Ghi chu target
+            <textarea id="ads-target-note" placeholder="VD: khu vuc mien Bac, cong nhan xay dung, khong target qua hep..."></textarea>
+          </label>
+          <button class="login-button small" type="submit">Luu ADS</button>
+        </form>
+        <form class="marketing-form metrics" id="marketing-metric-form">
+          <label>
+            Chien dich
+            <select id="metric-campaign"></select>
+          </label>
+          <label>
+            Ngay so lieu
+            <input id="metric-date" type="date" />
+          </label>
+          <label>
+            Da tieu
+            <input id="metric-spend" type="number" min="0" step="1000" placeholder="300000" />
+          </label>
+          <label>
+            Tin nhan
+            <input id="metric-messages" type="number" min="0" step="1" />
+          </label>
+          <label>
+            SDT/Lead
+            <input id="metric-phone-leads" type="number" min="0" step="1" />
+          </label>
+          <label>
+            Hen len
+            <input id="metric-appointed" type="number" min="0" step="1" />
+          </label>
+          <label>
+            Da len
+            <input id="metric-arrived" type="number" min="0" step="1" />
+          </label>
+          <label>
+            Ky HD
+            <input id="metric-signed" type="number" min="0" step="1" />
+          </label>
+          <label>
+            Dang lam
+            <input id="metric-working" type="number" min="0" step="1" />
+          </label>
+          <label class="wide">
+            Ghi chu
+            <textarea id="metric-note" placeholder="VD: lead hoi luong nhieu, bai tho cop pha tot, khu vuc nay dat..."></textarea>
+          </label>
+          <button class="login-button small" type="submit">Luu so lieu</button>
+        </form>
+        <h3 class="panel-subtitle">Khuyen nghi toi uu chi phi</h3>
+        <div class="marketing-table" id="marketing-performance"></div>
+        <h3 class="panel-subtitle">Chien dich ADS</h3>
+        <div class="marketing-table" id="marketing-campaigns"></div>
+      </section>
+    </main>
+
+    <main class="login-screen" id="login-screen">
+      <form class="login-card" id="login-form">
+        <div class="login-brand">
+          <img src="../assets/logo.jpg" alt="HoTroTuyenDungVincons" />
+          <div>
+            <strong>HoTroTuyenDungVincons</strong>
+            <span>by Phan Minh Hi&#7871;u</span>
+          </div>
+        </div>
+        <h1>Dang nhap phan mem</h1>
+        <p>Nhap tai khoan cong ty de su dung du lieu online tap trung.</p>
+
+        <label>
+          Server
+          <input id="server-url" value="http://localhost:18080" />
+        </label>
+        <label>
+          Email
+          <input id="email" type="email" autocomplete="username" />
+        </label>
+        <label>
+          Mat khau
+          <input id="password" type="password" autocomplete="current-password" />
+        </label>
+        <label>
+          License key
+          <input id="license-key" placeholder="VINCONS-..." autocomplete="off" />
+        </label>
+        <label class="check-row">
+          <input id="remember-password" type="checkbox" />
+          <span>Luu mat khau tren may nay</span>
+        </label>
+        <div class="copyright-note">
+          Ban quyen HoTroTuyenDungVincons by Phan Minh Hi&#7871;u. Moi may can kich hoat license rieng.
+        </div>
+
+        <div class="login-error" id="login-error"></div>
+        <button class="login-button" id="btn-login" type="submit">Dang nhap</button>
+      </form>
+    </main>
+
+    <div class="modal-bg hidden" id="password-modal">
+      <form class="password-card" id="password-form">
+        <h2>Doi mat khau</h2>
+        <label>
+          Mat khau hien tai
+          <input id="current-password" type="password" autocomplete="current-password" />
+        </label>
+        <label>
+          Mat khau moi
+          <input id="new-password" type="password" autocomplete="new-password" />
+        </label>
+        <label>
+          Nhap lai mat khau moi
+          <input id="confirm-password" type="password" autocomplete="new-password" />
+        </label>
+        <div class="login-error" id="password-error"></div>
+        <div class="modal-actions">
+          <button class="logout" type="button" id="btn-cancel-password">Huy</button>
+          <button class="login-button small" type="submit">Luu mat khau</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="modal-bg hidden" id="users-modal">
+      <section class="users-card">
+        <div class="modal-title-row">
+          <h2>Quan ly tai khoan</h2>
+          <button class="logout" type="button" id="btn-close-users">Dong</button>
+        </div>
+        <form class="user-form" id="user-form">
+          <label>
+            Ho ten
+            <input id="user-full-name" autocomplete="off" />
+          </label>
+          <label>
+            Email dang nhap
+            <input id="user-email" type="email" autocomplete="off" />
+          </label>
+          <label>
+            Mat khau tam
+            <input id="user-password" type="password" autocomplete="new-password" />
+          </label>
+          <label>
+            Vai tro
+            <select id="user-role">
+              <option value="LEADER">Leader</option>
+              <option value="RECRUITER">Recruiter</option>
+            </select>
+          </label>
+          <div class="login-error" id="users-error"></div>
+          <button class="login-button small" type="submit">Tao tai khoan</button>
+        </form>
+        <div class="users-table" id="users-table"></div>
+      </section>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>

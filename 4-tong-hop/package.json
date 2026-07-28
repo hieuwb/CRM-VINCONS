@@ -1,0 +1,38 @@
+{
+  "name": "vincons-tong-hop",
+  "version": "1.0.0",
+  "description": "VINCONS - Phan mem Tong hop tuan/thang",
+  "main": "main.js",
+  "license": "UNLICENSED",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win --x64"
+  },
+  "devDependencies": {
+    "electron": "^33.4.11",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "ai.vincons.tonghop",
+    "productName": "VINCONS Tong hop",
+    "files": [
+      "main.js",
+      "preload.js",
+      "renderer/**"
+    ],
+    "extraResources": [
+      {
+        "from": "../shared",
+        "to": "shared",
+        "filter": [
+          "**/*",
+          "!node_modules/**",
+          "!package-lock.json"
+        ]
+      }
+    ],
+    "win": {
+      "target": "portable"
+    }
+  }
+}

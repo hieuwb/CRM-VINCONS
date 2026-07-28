@@ -1,0 +1,12 @@
+{
+  "name": "vincons-shared",
+  "version": "1.0.0",
+  "description": "Thu vien dung chung cho he thong tuyen dung VINCONS (phong van / nhap lieu / cap ma)",
+  "main": "index.js",
+  "license": "UNLICENSED",
+  "private": true,
+  "dependencies": {
+    "exceljs": "^4.4.0",
+    "jszip": "^3.10.1"
+  }
+}
